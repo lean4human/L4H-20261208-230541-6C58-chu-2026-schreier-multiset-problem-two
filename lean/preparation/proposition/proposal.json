@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "form the multiset with $s$ copies of each of $1,\\ldots,n-1$ and one copy of $n$.",
+      "id": "ground-multiplicities",
+      "lean_fragment": "((Finset.Icc 1 (n - 1)).val.bind fun i => Multiset.replicate s i) + {n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its distinct submultisets $F$ containing $n$ and satisfying $q\\min F\\ge p|F|$, where $|F|$ counts multiplicities.",
+      "id": "admissible-submultisets",
+      "lean_fragment": "∃ h : n ∈ F, p * F.card ≤ q * F.toFinset.min' ⟨n, Multiset.mem_toFinset.2 h⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$s,p,q$ are arbitrary positive integers and the sequence starts at $n=1$.",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ (s p q : ℕ) (_hs : 0 < s) (_hp : 0 < p) (hq : 0 < q),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $P(X)=\\det(I_d-XM^q)$ has constant term $1$ and degree at most $d$",
+      "id": "determinant",
+      "lean_fragment": "P.coeff 0 = 1 ∧ P.natDegree ≤ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_n=-\\sum_{i=1}^{d}([X^i]P(X))\\,a_{n-i}\\qquad(n>d).",
+      "id": "recurrence",
+      "lean_fragment": "(a n : ℤ) = -∑ i ∈ Finset.Icc 1 d, P.coeff i * (a (n - i) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_n=\\sum_{r=0}^{q-1}c(qn-p-r),",
+      "id": "initial-values",
+      "lean_fragment": "a n = ∑ r : Fin q, schreierCompositions s p q hq ((q : ℤ) * n - p - r.val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5bece5301083fdd103dde20cc36b4acb6551490",
+  "reading": {
+    "en": {
+      "contribution": "The characteristic determinant of the powered companion matrix specifies the integer coefficients. The signed composition sampling formula computes all initial values needed to apply those coefficients.",
+      "credit": "Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch and Zachary Louis Vasseur posed the question in 2025. Beanland, Chu and Finch-Smith proved the s=1 specialization. The six source authors proved q=1. The TrureTuring team supplied the general construction.",
+      "motivation": "The journal extends its uncolored Schreier multiset problem from q=1 to all positive q. An explicit recurrence computes the sequence from finitely many initial counts for every positive triple.",
+      "statement": "For fixed positive integers $s,p,q$ and each $n\\ge 1$, form the multiset with $s$ copies of each of $1,\\ldots,n-1$ and one copy of $n$. Let $a_n$ count its distinct submultisets $F$ containing $n$ and satisfying $q\\min F\\ge p|F|$, where $|F|$ counts multiplicities.\n\nFind a linear recurrence with constant integer coefficients for $(a_n)_{n\\ge 1}$, together with an explicit rule for computing its initial values. Put $w_j=q+pj$ for $0\\le j\\le s$ and $d=q+ps$. Define the $d\\times d$ integer matrix $M$, indexed from $0$, by setting $M_{0,k}=1$ when $k+1$ is a weight $w_j$, setting $M_{k+1,k}=1$ along the subdiagonal, and setting all other entries to zero. Show that $P(X)=\\det(I_d-XM^q)$ has constant term $1$ and degree at most $d$, and that\n$$\na_n=-\\sum_{i=1}^{d}([X^i]P(X))\\,a_{n-i}\\qquad(n>d).\n$$\nFor $1\\le n\\le d$, show that the initial values are\n$$\na_n=\\sum_{r=0}^{q-1}c(qn-p-r),\n\\qquad\nc(m)=\\begin{cases}\n0 & m<0,\\\\\n1 & m=0,\\\\\n\\displaystyle\\sum_{j=0}^{s}c(m-w_j) & m>0 .\n\\end{cases}\n$$\nHere $c$ is defined on the integer totals. Each weight is positive, so the recursion determines the required values by increasing total.",
+      "title": "Chu et al. Problem 2 on recurrences for Schreier-type multisets"
+    },
+    "zh": {
+      "contribution": "对伴随矩阵的 q 次幂取行列式，从多项式系数得到整数递推系数，再用允许整数自变量的有序拆分计数求出所需的初值。",
+      "credit": "Hùng Việt Chu、Yubo Geng、Julian King、Steven J. Miller、Garrett Tresch 和 Zachary Louis Vasseur 于 2025 年提出原题。Beanland、Chu 与 Finch-Smith 证明 s=1 的情形，原题六位作者证明 q=1 的情形。一般构造归功于 TrureTuring 团队。",
+      "motivation": "原文询问怎样把不着色 Schreier 多重集的递推从 q=1 推广到任意正整数 q。给出递推和可计算初值后，每个正整数参数三元组都能确定整条计数序列。",
+      "statement": "固定正整数 $s,p,q$。对每个 $n\\ge 1$，在底多重集中放入 $1,\\ldots,n-1$ 各 $s$ 份和 $n$ 一份。令 $a_n$ 为含 $n$ 且满足 $q\\min F\\ge p|F|$ 的不同子多重集 $F$ 的个数，其中 $|F|$ 按重数计数。\n\n求序列 $(a_n)_{n\\ge 1}$ 的整系数常系数线性递推，并给出可计算的初值公式。令 $w_j=q+pj$（$0\\le j\\le s$），$d=q+ps$。定义行列均从 $0$ 编号的 $d\\times d$ 整数矩阵 $M$。若 $k+1$ 等于某个权重 $w_j$，则令 $M_{0,k}=1$。令次对角线上的 $M_{k+1,k}=1$，其余元素为零。证明 $P(X)=\\det(I_d-XM^q)$ 的常数项为 $1$、次数至多为 $d$，且\n$$\na_n=-\\sum_{i=1}^{d}([X^i]P(X))\\,a_{n-i}\\qquad(n>d).\n$$\n证明 $1\\le n\\le d$ 时的初值为\n$$\na_n=\\sum_{r=0}^{q-1}c(qn-p-r),\n\\qquad\nc(m)=\\begin{cases}\n0 & m<0,\\\\\n1 & m=0,\\\\\n\\displaystyle\\sum_{j=0}^{s}c(m-w_j) & m>0 .\n\\end{cases}\n$$\n这里 $c$ 定义在整数总权重上。所有权重均为正数，因此可按总权重递增的顺序算出所需的值。",
+      "title": "Chu 等人关于 Schreier 型多重集递推的问题 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-230541-6C58-chu-2026-schreier-multiset-problem-two",
+  "review_scope": {
+    "boundary_cases": "At n=1 the only possible member is the singleton {1}, admissible exactly when p≤q. The composition recursion treats negative totals as zero and total zero as one. The recurrence begins at n=d+1, so its last lag accesses a₁.",
+    "correspondence": {
+      "conclusion": "The frozen statement gives the coefficients from det(I−XM^q) and computes a₁ through a_d through strictly decreasing positive-weight composition recursion. Each later source cardinality is determined by the initial block and the recurrence.",
+      "correspondence": "Both the initial block and the recurrence use the original multiset family through schreierFamily. M and c specify the later constructive solution and have the same definitions in the bilingual prose and the Lean proposition.",
+      "definitions": "The source counts distinct uncolored submultisets of the ground multiset. In Lean, powerset.toFinset removes duplicate representations, card counts occurrences inside a submultiset, and toFinset.min′ takes the minimum of its support.",
+      "hypotheses": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+      "reviewer": "site-review-g-EblZmmIxi12XFCHPPRq-i8m6BdcLtJK0qef1OAmx0",
+      "scope": "The result gives a uniform explicit recurrence for journal §5 Problem 2, preprint §5 Problem 5.1. The five preceding equations each specify an individual triple. Journal §1 Problem 1 permits arbitrary row-wise multiplicities. The following nonlinear direction uses a different inequality.",
+      "source_statement": "Integers 26 (2026), #A53, §5 Problem 2 on p. 20 asks for a recurrence for the family defined on p. 19. arXiv:2509.05158v1 calls it Problem 5.1. The journal Remark 2 identifies the general q extension."
+    },
+    "dependencies": "The frozen proposition imports Mathlib for finite multisets, finite sums, integer polynomials and matrices. Its statement uses the source counting family directly. The recurrence and sampling construction are credited to TrureTuring PR #41924 at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+    "domains": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+    "nonvacuity": "Every positive triple is included regardless of whether a given early count is zero. For n large enough that qn≥p, the singleton {n} is admissible. Since d>0, the initial block has d values and there are positive indices beyond it.",
+    "preparer": "site-publication-c5bece5301083fdd103dde20cc36b4acb6551490",
+    "reviewer": "site-review-g-EblZmmIxi12XFCHPPRq-i8m6BdcLtJK0qef1OAmx0",
+    "source_sha256": "c4baa90f9690f09388d768fcb4bca1a796a83e4d86b3b2fc88554c9440b68d65",
+    "target_digest": "8ab2d6aaad42d1ee57fedc80a5ab9c7e44319f4767b19a1984d81f573a3deb9a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hùng Việt Chu",
+      "Yubo Geng",
+      "Julian King",
+      "Steven J. Miller",
+      "Garrett Tresch",
+      "Zachary Louis Vasseur"
+    ],
+    "locator": "Journal §5, Problem 2 (printed and PDF p. 20), with the definition of the counting family on p. 19. The same question appears as Problem 5.1 in arXiv:2509.05158v1",
+    "path": "README.md",
+    "prior_credit": "Beanland, Chu and Finch-Smith proved the s = 1 specialization in their Theorem 1.1. Chu, Geng, King, Miller, Tresch and Vasseur proved the q = 1 specialization in journal Theorem 1. The TrureTuring team later proved the general determinant recurrence and the initial-value sampling formula in problem2_positive, recorded in PR #41924 at the pinned revision.",
+    "revision": "c5bece5301083fdd103dde20cc36b4acb6551490",
+    "sha256": "c4baa90f9690f09388d768fcb4bca1a796a83e4d86b3b2fc88554c9440b68d65"
+  },
+  "source_digest": "c4baa90f9690f09388d768fcb4bca1a796a83e4d86b3b2fc88554c9440b68d65",
+  "sources": {
+    "README.md": {
+      "sha256": "c4baa90f9690f09388d768fcb4bca1a796a83e4d86b3b2fc88554c9440b68d65"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Multiset.Interval\nimport Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff\n\nopen scoped BigOperators Matrix Polynomial\n\n/-- The ground multiset has one copy of the terminal value and s of each earlier value. -/\ndef schreierGround (s n : ℕ) : Multiset ℕ :=\n  ((Finset.Icc 1 (n - 1)).val.bind fun i => Multiset.replicate s i) + {n}\n\n/-- Each admissible submultiset is counted once, and its size counts multiplicity. -/\ndef schreierFamily (s p q n : ℕ) : Finset (Multiset ℕ) :=\n  (schreierGround s n).powerset.toFinset.filter fun F =>\n    ∃ h : n ∈ F, p * F.card ≤ q * F.toFinset.min' ⟨n, Multiset.mem_toFinset.2 h⟩\n\ndef schreierWeight (p q : ℕ) {s : ℕ} (j : Fin (s + 1)) : ℕ :=\n  q + p * j.val\n\n/-- The first row selects the part sizes and the subdiagonal consists of ones. -/\ndef schreierCompanion (s p q : ℕ) : Matrix (Fin (q + p * s)) (Fin (q + p * s)) ℤ :=\n  fun i j => if i.val = 0 then\n    if ∃ k : Fin (s + 1), j.val + 1 = schreierWeight p q k then 1 else 0\n  else if i.val = j.val + 1 then 1 else 0\n\n/-- Ordered composition counts by increasing nonnegative total. -/\ndef schreierCompositionsNat (s p q : ℕ) (hq : 0 < q) : ℕ → ℕ\n  | 0 => 1\n  | m + 1 => ∑ j : Fin (s + 1),\n      if schreierWeight p q j ≤ m + 1 then\n        schreierCompositionsNat s p q hq (m + 1 - schreierWeight p q j)\n      else 0\ntermination_by m => m\ndecreasing_by\n  exact Nat.sub_lt (Nat.succ_pos _) (hq.trans_le (Nat.le_add_right _ _))\n\n/-- Extend the composition counts by zero at negative totals. -/\ndef schreierCompositions (s p q : ℕ) (hq : 0 < q) (m : ℤ) : ℕ :=\n  if 0 ≤ m then schreierCompositionsNat s p q hq m.toNat else 0\n\n/-- Chu et al., Problem 2, with explicit coefficients and initial values. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (s p q : ℕ) (_hs : 0 < s) (_hp : 0 < p) (hq : 0 < q),\n    let d := q + p * s\n    let P := Matrix.det (1 - (Polynomial.X : ℤ[X]) •\n      ((schreierCompanion s p q) ^ q).map Polynomial.C)\n    let a (n : ℕ) := (schreierFamily s p q n).card\n    P.coeff 0 = 1 ∧ P.natDegree ≤ d ∧\n    (∀ n : ℕ, d < n →\n      (a n : ℤ) = -∑ i ∈ Finset.Icc 1 d, P.coeff i * (a (n - i) : ℤ)) ∧\n    (∀ n : ℕ, 0 < n → n ≤ d →\n      a n = ∑ r : Fin q, schreierCompositions s p q hq ((q : ℤ) * n - p - r.val))\n",
+    "state": "preparing",
+    "target_digest": "8ab2d6aaad42d1ee57fedc80a5ab9c7e44319f4767b19a1984d81f573a3deb9a"
+  },
+  "target_id": "proposition"
+}
