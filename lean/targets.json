@@ -24,6 +24,30 @@
           "value": "行列式和初值公式只需大小为 q + ps 的矩阵与有限多个有序拆分计数，即可计算任意正整数参数下的完整序列。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1 the only possible member is the singleton {1}, admissible exactly when p≤q. The composition recursion treats negative totals as zero and total zero as one. The recurrence begins at n=d+1, so its last lag accesses a₁.",
+        "correspondence": {
+          "conclusion": "The frozen statement gives the coefficients from det(I−XM^q) and computes a₁ through a_d through strictly decreasing positive-weight composition recursion. Each later source cardinality is determined by the initial block and the recurrence.",
+          "correspondence": "Both the initial block and the recurrence use the original multiset family through schreierFamily. M and c specify the later constructive solution and have the same definitions in the bilingual prose and the Lean proposition.",
+          "definitions": "The source counts distinct uncolored submultisets of the ground multiset. In Lean, powerset.toFinset removes duplicate representations, card counts occurrences inside a submultiset, and toFinset.min′ takes the minimum of its support.",
+          "hypotheses": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+          "reviewer": "site-review-g-EblZmmIxi12XFCHPPRq-i8m6BdcLtJK0qef1OAmx0",
+          "scope": "The result gives a uniform explicit recurrence for journal §5 Problem 2, preprint §5 Problem 5.1. The five preceding equations each specify an individual triple. Journal §1 Problem 1 permits arbitrary row-wise multiplicities. The following nonlinear direction uses a different inequality.",
+          "source_statement": "Integers 26 (2026), #A53, §5 Problem 2 on p. 20 asks for a recurrence for the family defined on p. 19. arXiv:2509.05158v1 calls it Problem 5.1. The journal Remark 2 identifies the general q extension."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for finite multisets, finite sums, integer polynomials and matrices. Its statement uses the source counting family directly. The recurrence and sampling construction are credited to TrureTuring PR #41924 at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+        "domains": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+        "evidence": {
+          "audit_sha256": "6cbf064916f4e89248e632ba65d4bcb60caea649c1f050a7325266ec4849d598",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f66bd9939c89624eb9ff1fae708f4d3a7ebe6d71b071e102fbbd70811b95d16"
+        },
+        "nonvacuity": "Every positive triple is included regardless of whether a given early count is zero. For n large enough that qn≥p, the singleton {n} is admissible. Since d>0, the initial block has d values and there are positive indices beyond it.",
+        "preparer": "site-publication-c5bece5301083fdd103dde20cc36b4acb6551490",
+        "reviewer": "site-review-g-EblZmmIxi12XFCHPPRq-i8m6BdcLtJK0qef1OAmx0",
+        "source_sha256": "c4baa90f9690f09388d768fcb4bca1a796a83e4d86b3b2fc88554c9440b68d65",
+        "target_digest": "8ab2d6aaad42d1ee57fedc80a5ab9c7e44319f4767b19a1984d81f573a3deb9a"
+      },
       "source": {
         "authors": [
           "Hùng Việt Chu",
@@ -39,7 +63,7 @@
         "revision": "c5bece5301083fdd103dde20cc36b4acb6551490",
         "sha256": "c4baa90f9690f09388d768fcb4bca1a796a83e4d86b3b2fc88554c9440b68d65"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ab2d6aaad42d1ee57fedc80a5ab9c7e44319f4767b19a1984d81f573a3deb9a"
     }
   }
