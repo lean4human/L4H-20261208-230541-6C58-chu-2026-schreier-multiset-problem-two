@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the only possible member is the singleton {1}, admissible exactly when p≤q. The composition recursion treats negative totals as zero and total zero as one. The recurrence begins at n=d+1, so its last lag accesses a₁.",
+      "clause": "ground-multiplicities",
+      "conclusion": "For each positive n the range Icc 1 (n−1) gives the preceding values, each with s identical copies. Its sum with the singleton adds one terminal n. For n=1 the preceding interval is empty.",
+      "definitions": "For each positive n the range Icc 1 (n−1) gives the preceding values, each with s identical copies. Its sum with the singleton adds one terminal n. For n=1 the preceding interval is empty.",
+      "dependencies": "The frozen proposition imports Mathlib for finite multisets, finite sums, integer polynomials and matrices. Its statement uses the source counting family directly. The recurrence and sampling construction are credited to TrureTuring PR #41924 at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "hypotheses": "s, p and q are positive. Initial values use 1≤n≤d and recurrence indices use n>d.",
+      "nonvacuity": "Every positive triple is included regardless of whether a given early count is zero. For n large enough that qn≥p, the singleton {n} is admissible. Since d>0, the initial block has d values and there are positive indices beyond it.",
+      "quantifiers": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+      "scope_and_credit": "The result gives a uniform explicit recurrence for journal §5 Problem 2, preprint §5 Problem 5.1. The five preceding equations each specify an individual triple. Journal §1 Problem 1 permits arbitrary row-wise multiplicities. The following nonlinear direction uses a different inequality. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch and Zachary Louis Vasseur posed the question in 2025. Beanland, Chu and Finch-Smith proved the s=1 specialization. The six source authors proved q=1. The TrureTuring team supplied the general construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the only possible member is the singleton {1}, admissible exactly when p≤q. The composition recursion treats negative totals as zero and total zero as one. The recurrence begins at n=d+1, so its last lag accesses a₁.",
+      "clause": "admissible-submultisets",
+      "conclusion": "The condition n∈F provides nonemptiness, card counts multiplicity, and the minimum of the support is the multiset minimum. Reversing the sides of ≥ gives the exact Lean inequality. Deduplication is at the level of entire submultisets.",
+      "definitions": "The condition n∈F provides nonemptiness, card counts multiplicity, and the minimum of the support is the multiset minimum. Reversing the sides of ≥ gives the exact Lean inequality. Deduplication is at the level of entire submultisets.",
+      "dependencies": "The frozen proposition imports Mathlib for finite multisets, finite sums, integer polynomials and matrices. Its statement uses the source counting family directly. The recurrence and sampling construction are credited to TrureTuring PR #41924 at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "hypotheses": "s, p and q are positive. Initial values use 1≤n≤d and recurrence indices use n>d.",
+      "nonvacuity": "Every positive triple is included regardless of whether a given early count is zero. For n large enough that qn≥p, the singleton {n} is admissible. Since d>0, the initial block has d values and there are positive indices beyond it.",
+      "quantifiers": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+      "scope_and_credit": "The result gives a uniform explicit recurrence for journal §5 Problem 2, preprint §5 Problem 5.1. The five preceding equations each specify an individual triple. Journal §1 Problem 1 permits arbitrary row-wise multiplicities. The following nonlinear direction uses a different inequality. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch and Zachary Louis Vasseur posed the question in 2025. Beanland, Chu and Finch-Smith proved the s=1 specialization. The six source authors proved q=1. The TrureTuring team supplied the general construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the only possible member is the singleton {1}, admissible exactly when p≤q. The composition recursion treats negative totals as zero and total zero as one. The recurrence begins at n=d+1, so its last lag accesses a₁.",
+      "clause": "positive-parameters",
+      "conclusion": "All three variables have separate positivity hypotheses. The recurrence and initial-value index bounds cover the original positive sequence without imposing any coprimality or size order.",
+      "definitions": "All three variables have separate positivity hypotheses. The recurrence and initial-value index bounds cover the original positive sequence without imposing any coprimality or size order.",
+      "dependencies": "The frozen proposition imports Mathlib for finite multisets, finite sums, integer polynomials and matrices. Its statement uses the source counting family directly. The recurrence and sampling construction are credited to TrureTuring PR #41924 at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "hypotheses": "s, p and q are positive. Initial values use 1≤n≤d and recurrence indices use n>d.",
+      "nonvacuity": "Every positive triple is included regardless of whether a given early count is zero. For n large enough that qn≥p, the singleton {n} is admissible. Since d>0, the initial block has d values and there are positive indices beyond it.",
+      "quantifiers": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+      "scope_and_credit": "The result gives a uniform explicit recurrence for journal §5 Problem 2, preprint §5 Problem 5.1. The five preceding equations each specify an individual triple. Journal §1 Problem 1 permits arbitrary row-wise multiplicities. The following nonlinear direction uses a different inequality. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch and Zachary Louis Vasseur posed the question in 2025. Beanland, Chu and Finch-Smith proved the s=1 specialization. The six source authors proved q=1. The TrureTuring team supplied the general construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the only possible member is the singleton {1}, admissible exactly when p≤q. The composition recursion treats negative totals as zero and total zero as one. The recurrence begins at n=d+1, so its last lag accesses a₁.",
+      "clause": "determinant",
+      "conclusion": "The dimension is q+ps, with first-row ones precisely in columns wⱼ−1 and with the subdiagonal ones. Matrix powering precedes the entrywise embedding into ℤ[X]. The determinant constant and degree bounds are explicit conjuncts.",
+      "definitions": "The dimension is q+ps, with first-row ones precisely in columns wⱼ−1 and with the subdiagonal ones. Matrix powering precedes the entrywise embedding into ℤ[X]. The determinant constant and degree bounds are explicit conjuncts.",
+      "dependencies": "The frozen proposition imports Mathlib for finite multisets, finite sums, integer polynomials and matrices. Its statement uses the source counting family directly. The recurrence and sampling construction are credited to TrureTuring PR #41924 at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "hypotheses": "s, p and q are positive. Initial values use 1≤n≤d and recurrence indices use n>d.",
+      "nonvacuity": "Every positive triple is included regardless of whether a given early count is zero. For n large enough that qn≥p, the singleton {n} is admissible. Since d>0, the initial block has d values and there are positive indices beyond it.",
+      "quantifiers": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+      "scope_and_credit": "The result gives a uniform explicit recurrence for journal §5 Problem 2, preprint §5 Problem 5.1. The five preceding equations each specify an individual triple. Journal §1 Problem 1 permits arbitrary row-wise multiplicities. The following nonlinear direction uses a different inequality. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch and Zachary Louis Vasseur posed the question in 2025. Beanland, Chu and Finch-Smith proved the s=1 specialization. The six source authors proved q=1. The TrureTuring team supplied the general construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the only possible member is the singleton {1}, admissible exactly when p≤q. The composition recursion treats negative totals as zero and total zero as one. The recurrence begins at n=d+1, so its last lag accesses a₁.",
+      "clause": "recurrence",
+      "conclusion": "The negative polynomial coefficients give the integer lag multipliers. At each n>d all lags i from 1 to d stay within the positive source sequence, and the current value is determined by the preceding values.",
+      "definitions": "The negative polynomial coefficients give the integer lag multipliers. At each n>d all lags i from 1 to d stay within the positive source sequence, and the current value is determined by the preceding values.",
+      "dependencies": "The frozen proposition imports Mathlib for finite multisets, finite sums, integer polynomials and matrices. Its statement uses the source counting family directly. The recurrence and sampling construction are credited to TrureTuring PR #41924 at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "hypotheses": "s, p and q are positive. Initial values use 1≤n≤d and recurrence indices use n>d.",
+      "nonvacuity": "Every positive triple is included regardless of whether a given early count is zero. For n large enough that qn≥p, the singleton {n} is admissible. Since d>0, the initial block has d values and there are positive indices beyond it.",
+      "quantifiers": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+      "scope_and_credit": "The result gives a uniform explicit recurrence for journal §5 Problem 2, preprint §5 Problem 5.1. The five preceding equations each specify an individual triple. Journal §1 Problem 1 permits arbitrary row-wise multiplicities. The following nonlinear direction uses a different inequality. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch and Zachary Louis Vasseur posed the question in 2025. Beanland, Chu and Finch-Smith proved the s=1 specialization. The six source authors proved q=1. The TrureTuring team supplied the general construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the only possible member is the singleton {1}, admissible exactly when p≤q. The composition recursion treats negative totals as zero and total zero as one. The recurrence begins at n=d+1, so its last lag accesses a₁.",
+      "clause": "initial-values",
+      "conclusion": "The initial block runs from 1 to d. Fin q ranges over tags 0 through q−1 and the argument is evaluated in ℤ. The Lean composition count returns one at zero and zero for negative integers, and recursively sums over all q+pj with nonnegative remaining total.",
+      "definitions": "The initial block runs from 1 to d. Fin q ranges over tags 0 through q−1 and the argument is evaluated in ℤ. The Lean composition count returns one at zero and zero for negative integers, and recursively sums over all q+pj with nonnegative remaining total.",
+      "dependencies": "The frozen proposition imports Mathlib for finite multisets, finite sums, integer polynomials and matrices. Its statement uses the source counting family directly. The recurrence and sampling construction are credited to TrureTuring PR #41924 at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "hypotheses": "s, p and q are positive. Initial values use 1≤n≤d and recurrence indices use n>d.",
+      "nonvacuity": "Every positive triple is included regardless of whether a given early count is zero. For n large enough that qn≥p, the singleton {n} is admissible. Since d>0, the initial block has d values and there are positive indices beyond it.",
+      "quantifiers": "The three parameters range independently over positive natural numbers, with s fixed across the sequence. Sequence indices are positive natural numbers. Composition totals and recurrence coefficients use integers.",
+      "scope_and_credit": "The result gives a uniform explicit recurrence for journal §5 Problem 2, preprint §5 Problem 5.1. The five preceding equations each specify an individual triple. Journal §1 Problem 1 permits arbitrary row-wise multiplicities. The following nonlinear direction uses a different inequality. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch and Zachary Louis Vasseur posed the question in 2025. Beanland, Chu and Finch-Smith proved the s=1 specialization. The six source authors proved q=1. The TrureTuring team supplied the general construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f66bd9939c89624eb9ff1fae708f4d3a7ebe6d71b071e102fbbd70811b95d16",
+  "repository": "lean4human/L4H-20261208-230541-6C58-chu-2026-schreier-multiset-problem-two",
+  "reviewer_operation": "site-review-g-EblZmmIxi12XFCHPPRq-i8m6BdcLtJK0qef1OAmx0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal asks for a recurrence of all positive-index counts for every fixed positive s, p and q. The registered proposition retains the ground multiplicities, required terminal element and weighted minimum condition. It states a uniform integer recurrence with explicit polynomial coefficients at every index above d and computes the complete initial block by a terminating composition count. Together these determine each original a_n and constructively answer the entire numbered question. The five printed triples and the rows of arbitrary multiplicities have distinct source positions and scope. The determinant and composition rule come from the later TrureTuring resolution.",
+  "source_digest": "c4baa90f9690f09388d768fcb4bca1a796a83e4d86b3b2fc88554c9440b68d65",
+  "target_id": "proposition"
+}
