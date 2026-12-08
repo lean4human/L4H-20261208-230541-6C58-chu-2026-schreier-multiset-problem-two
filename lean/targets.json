@@ -9,5 +9,38 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-230541-6C58-chu-2026-schreier-multiset-problem-two",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For fixed positive integers $s,p,q$ and each $n\\ge 1$, form the multiset with $s$ copies of each of $1,\\ldots,n-1$ and one copy of $n$. Let $a_n$ count its distinct submultisets $F$ containing $n$ and satisfying $q\\min F\\ge p|F|$, where $|F|$ counts multiplicities.\n\nFind a linear recurrence with constant integer coefficients for $(a_n)_{n\\ge 1}$, together with an explicit rule for computing its initial values. Put $w_j=q+pj$ for $0\\le j\\le s$ and $d=q+ps$. Define the $d\\times d$ integer matrix $M$, indexed from $0$, by setting $M_{0,k}=1$ when $k+1$ is a weight $w_j$, setting $M_{k+1,k}=1$ along the subdiagonal, and setting all other entries to zero. Show that $P(X)=\\det(I_d-XM^q)$ has constant term $1$ and degree at most $d$, and that\n$$\na_n=-\\sum_{i=1}^{d}([X^i]P(X))\\,a_{n-i}\\qquad(n>d).\n$$\nFor $1\\le n\\le d$, show that the initial values are\n$$\na_n=\\sum_{r=0}^{q-1}c(qn-p-r),\n\\qquad\nc(m)=\\begin{cases}\n0 & m<0,\\\\\n1 & m=0,\\\\\n\\displaystyle\\sum_{j=0}^{s}c(m-w_j) & m>0 .\n\\end{cases}\n$$\nHere $c$ is defined on the integer totals. Each weight is positive, so the recursion determines the required values by increasing total.",
+          "title": "Chu et al. Problem 2 on recurrences for Schreier-type multisets",
+          "value": "The determinant and the initial-value formula compute the entire sequence for every positive parameter triple from a matrix of size q + ps and finitely many composition counts."
+        },
+        "zh": {
+          "statement": "固定正整数 $s,p,q$。对每个 $n\\ge 1$，在底多重集中放入 $1,\\ldots,n-1$ 各 $s$ 份和 $n$ 一份。令 $a_n$ 为含 $n$ 且满足 $q\\min F\\ge p|F|$ 的不同子多重集 $F$ 的个数，其中 $|F|$ 按重数计数。\n\n求序列 $(a_n)_{n\\ge 1}$ 的整系数常系数线性递推，并给出可计算的初值公式。令 $w_j=q+pj$（$0\\le j\\le s$），$d=q+ps$。定义行列均从 $0$ 编号的 $d\\times d$ 整数矩阵 $M$。若 $k+1$ 等于某个权重 $w_j$，则令 $M_{0,k}=1$。令次对角线上的 $M_{k+1,k}=1$，其余元素为零。证明 $P(X)=\\det(I_d-XM^q)$ 的常数项为 $1$、次数至多为 $d$，且\n$$\na_n=-\\sum_{i=1}^{d}([X^i]P(X))\\,a_{n-i}\\qquad(n>d).\n$$\n证明 $1\\le n\\le d$ 时的初值为\n$$\na_n=\\sum_{r=0}^{q-1}c(qn-p-r),\n\\qquad\nc(m)=\\begin{cases}\n0 & m<0,\\\\\n1 & m=0,\\\\\n\\displaystyle\\sum_{j=0}^{s}c(m-w_j) & m>0 .\n\\end{cases}\n$$\n这里 $c$ 定义在整数总权重上。所有权重均为正数，因此可按总权重递增的顺序算出所需的值。",
+          "title": "Chu 等人关于 Schreier 型多重集递推的问题 2",
+          "value": "行列式和初值公式只需大小为 q + ps 的矩阵与有限多个有序拆分计数，即可计算任意正整数参数下的完整序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hùng Việt Chu",
+          "Yubo Geng",
+          "Julian King",
+          "Steven J. Miller",
+          "Garrett Tresch",
+          "Zachary Louis Vasseur"
+        ],
+        "locator": "Journal §5, Problem 2 (printed and PDF p. 20), with the definition of the counting family on p. 19. The same question appears as Problem 5.1 in arXiv:2509.05158v1",
+        "path": "README.md",
+        "prior_credit": "Beanland, Chu and Finch-Smith proved the s = 1 specialization in their Theorem 1.1. Chu, Geng, King, Miller, Tresch and Vasseur proved the q = 1 specialization in journal Theorem 1. The TrureTuring team later proved the general determinant recurrence and the initial-value sampling formula in problem2_positive, recorded in PR #41924 at the pinned revision.",
+        "revision": "c5bece5301083fdd103dde20cc36b4acb6551490",
+        "sha256": "c4baa90f9690f09388d768fcb4bca1a796a83e4d86b3b2fc88554c9440b68d65"
+      },
+      "state": "preparing",
+      "target_digest": "8ab2d6aaad42d1ee57fedc80a5ab9c7e44319f4767b19a1984d81f573a3deb9a"
+    }
+  }
 }
